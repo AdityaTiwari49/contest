@@ -19,14 +19,16 @@ int main(){
         int i=n;
         int ans=0;
         int j=0;
+        
         while(i--){
             int index = max_element(arr.begin(), arr.end()) - arr.begin();
             ans=ans+abs(index-j);
+            cout << "midd sum " << ans << " ";
             arr[index]=0;
             j=index;
 
         }
-        cout << ans << '\n';
+        cout << "the ans is " << ans << '\n';
 
     }
 
