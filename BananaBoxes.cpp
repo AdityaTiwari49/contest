@@ -1,35 +1,35 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-int largest(vector <int> &arr){
-    
-}
 int main(){
     int t;
     if(!(cin >> t)) return 0;
+
     while(t--){
         int n;
         cin >> n;
-        
-        vector <int> arr(n);
-        for(int i=0;i<n;i++){
+
+        vector<int> arr(n);
+        priority_queue<pair<int,int>> pq;
+
+        for(int i=0; i<n; i++){
             cin >> arr[i];
+            pq.push({arr[i], -i});
         }
 
-        int i=n;
-        int ans=0;
-        int j=0;
-        
+        int i = n;
+        long long ans = 0;
+        int j = 0;
+
         while(i--){
-            int index = max_element(arr.begin(), arr.end()) - arr.begin();
-            ans=ans+abs(index-j);
-            cout << "midd sum " << ans << " ";
-            arr[index]=0;
-            j=index;
+            int index = -pq.top().second;
 
+            ans = ans + abs(index-j);
+
+            pq.pop();
+            j = index;
         }
-        cout << "the ans is " << ans << '\n';
 
+        cout << ans << '\n';
     }
-
 }
